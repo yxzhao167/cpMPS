@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cpmps"
+dynamic = ["version", "dependencies"]
+description = "Coupled matrix product states for stochastic lattice dynamics and classical Ising transfer matrices"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+keywords = ["tensor networks", "large deviations", "DMRG", "Ising"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+cpmps = "cpmps.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "cpmps.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["cpmps", "cpmps.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
